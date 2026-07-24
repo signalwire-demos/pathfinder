@@ -1,0 +1,47 @@
+{
+  "goal_label": "pharmacy department human",
+  "avoid_keywords": [
+    "billing",
+    "survey",
+    "espanol"
+  ],
+  "accept_operator_fallback": true,
+  "verbal_policy": {
+    "company_name": "Appy Medical",
+    "purpose_phrase": "calling about a documentation request",
+    "may_answer_yes_no": true,
+    "max_words": 12
+  },
+  "limits": {
+    "max_depth": 4,
+    "max_presses": 8,
+    "max_seconds": 300,
+    "dtmf_gap": "w"
+  },
+  "voicemail_drop_script": "Hello, this is Appy Medical. We will call back later. Thank you.",
+  "on_goal": {
+    "type": "transfer",
+    "dest": "https://agents.example.com/conversation"
+  },
+  "on_human": {
+    "type": "transfer",
+    "dest": "https://agents.example.com/conversation"
+  },
+  "on_voicemail": {
+    "type": "report"
+  },
+  "on_dead_end": {
+    "type": "report"
+  },
+  "fields": {
+    "account_number": {
+      "value": "9988776655"
+    },
+    "zip_code": {
+      "value": "84109"
+    },
+    "date_of_birth": {
+      "value": "01151975"
+    }
+  }
+}
